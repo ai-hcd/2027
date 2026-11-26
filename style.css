@@ -609,3 +609,75 @@ code {
   .date-item dd,
   .symposium-date { text-align: left; }
 }
+
+
+/* Organizing institutions — responsive brand-safe layout */
+.institutions-section {
+  padding: 36px 0 40px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.institutions-section h2 {
+  margin: 0 0 24px;
+  font-size: .85rem;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.institution-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.institution-logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-sizing: content-box;
+}
+.institution-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  filter: none;
+}
+/* KIT: 33 x 15 mm minimum ~= 125 x 57 CSS px.
+   Height 60px and width >= 126px for the approved original aspect ratio.
+   Reserve 50% of actual width on each side using a double-width grid.
+   The transparent pseudo-elements have the same intrinsic width as the
+   center track via equal grid tracks. */
+.institution-logo--kit {
+  grid-template-columns: 1fr 2fr 1fr;
+  padding-block: 32px;
+}
+.institution-logo--kit img {
+  grid-column: 2;
+  height: 60px;
+  min-width: 126px;
+  object-fit: contain;
+}
+/* Bamberg: B/4 on every side; 30px clearance for 104px seal. */
+.institution-logo--bamberg { padding: 30px; }
+.institution-logo--bamberg img { height: 104px; max-width: 120px; object-fit: contain; }
+/* SAP: provisional spacing pending official partner guidelines. */
+.institution-logo--sap { padding: 32px; }
+.institution-logo--sap img { height: 64px; max-width: 140px; object-fit: contain; }
+/* Reserved for the approved AISEC original; no logo currently loaded. */
+.institution-logo--fraunhofer { padding: 32px; }
+.institution-logo--fraunhofer img { max-width: 180px; max-height: 90px; object-fit: contain; }
+@media (max-width: 680px) {
+  .institutions-section { padding: 30px 0; }
+  .institution-logos { gap: 8px; }
+}
+/* At narrow widths keep KIT clearance; allow horizontal scrolling only
+   if the approved image plus required clearance cannot fit. */
+@media (max-width: 360px) {
+  .institution-logos { justify-content: safe center; overflow-x: auto; }
+}
