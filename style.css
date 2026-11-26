@@ -641,6 +641,9 @@ code {
   background: #fff;
   box-sizing: content-box;
 }
+.institution-logo > a {
+  display: contents;
+}
 .institution-logo img {
   display: block;
   width: auto;
